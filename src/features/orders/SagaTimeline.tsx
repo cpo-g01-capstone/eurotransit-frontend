@@ -18,22 +18,22 @@ interface Station {
 const STATIONS: Station[] = [
   {
     title: 'Order placed',
-    detail: 'orders-service accepted your checkout and opened the order',
+    detail: "we've received your booking request",
     icon: ReceiptText,
   },
   {
     title: 'Seats reserved',
-    detail: 'inventory-service held your seats on the train',
+    detail: 'your seats are being held on the train',
     icon: Armchair,
   },
   {
     title: 'Payment authorised',
-    detail: 'payments-service authorised the total in EUR',
+    detail: 'your payment has gone through',
     icon: CreditCard,
   },
   {
     title: 'Booked — confirmation sent',
-    detail: 'notifications-service dispatched your confirmation',
+    detail: 'your confirmation is on its way',
     icon: MailCheck,
   },
 ]

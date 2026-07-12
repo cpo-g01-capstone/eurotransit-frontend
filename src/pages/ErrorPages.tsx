@@ -12,11 +12,11 @@ export function RouteErrorPanel() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
       <Card className="p-8 text-center">
-        <p className="display-type text-3xl">{notFound ? 'Nothing at this address' : 'The network hiccuped'}</p>
+        <p className="display-type text-3xl">{notFound ? 'Nothing at this address' : 'Something went wrong'}</p>
         <p className="mx-auto mt-3 max-w-md text-sm text-steel">
           {notFound
-            ? 'That route or page does not exist (or no longer does).'
-            : 'We could not load live data from the backend. It may be restarting — chaos experiments do happen here. Try again in a moment.'}
+            ? 'That page or train does not exist (or no longer does).'
+            : "We couldn't load this page right now. Please try again in a moment."}
         </p>
         <Link to="/" className="mt-5 inline-block font-semibold text-crimson hover:underline">
           Back to departures

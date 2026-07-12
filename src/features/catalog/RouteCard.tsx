@@ -35,7 +35,7 @@ export function RouteCard({ route, pax = 1 }: RouteCardProps) {
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <AvailabilityBadge route={route} pax={pax} />
-          <span className="text-xs text-steel">Availability is indicative until your order is processed.</span>
+          <span className="text-xs text-steel">Seats sell fast — availability may change until checkout.</span>
         </div>
       </div>
 

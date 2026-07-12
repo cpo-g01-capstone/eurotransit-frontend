@@ -46,15 +46,12 @@ export function RouteDetailPage() {
                 <AvailabilityBadge route={route} pax={pax} />
               </dd>
               <dd className="mt-1 text-xs text-steel">
-                {route.availableSeats} of {route.totalSeats} seats — indicative; the inventory
-                service has the final word.
+                {route.availableSeats} of {route.totalSeats} seats still free — availability may
+                change until checkout.
               </dd>
             </div>
           </dl>
 
-          <p className="mt-8 border-t border-dashed border-line pt-4 font-mono text-xs text-steel">
-            route {route.id}
-          </p>
         </Card>
 
         <CheckoutPanel route={route} initialSeats={pax} />

@@ -26,10 +26,11 @@ export function OrderPage() {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <Card className="p-8 text-center">
-          <p className="display-type text-3xl">Order not found</p>
+          <p className="display-type text-3xl">Booking not found</p>
           <p className="mx-auto mt-3 max-w-md text-sm text-steel">
-            No order exists with ID <span className="font-mono">{orderId}</span>. Double-check the
-            ID on <Link to="/orders" className="font-semibold text-crimson hover:underline">My trips</Link>.
+            We couldn't find a booking with reference <span className="font-mono">{orderId}</span>.
+            Double-check it on{' '}
+            <Link to="/orders" className="font-semibold text-crimson hover:underline">My trips</Link>.
           </p>
         </Card>
       </div>
@@ -38,13 +39,13 @@ export function OrderPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <p className="eyebrow text-crimson">Order</p>
+      <p className="eyebrow text-crimson">Booking reference</p>
       <p className="mt-1 font-mono text-xs break-all text-steel">{orderId}</p>
 
       {order === null ? (
         <Card className="mt-6 flex items-center gap-3 p-8">
           <Spinner className="text-crimson" />
-          <p className="text-sm text-steel">Contacting the orders service…</p>
+          <p className="text-sm text-steel">Checking your booking…</p>
         </Card>
       ) : (
         <>
@@ -74,16 +75,16 @@ export function OrderPage() {
           {degraded && (
             <p className="mt-4 flex items-center gap-2 rounded-lg bg-wait-soft p-3 text-sm text-wait" aria-live="polite">
               <WifiOff className="size-4 shrink-0" aria-hidden />
-              Connection hiccup while checking the status — retrying automatically.
+              We're having trouble reaching your booking — retrying automatically.
             </p>
           )}
 
           {stalled && (
             <p className="mt-4 flex items-start gap-2 rounded-lg bg-wait-soft p-3 text-sm text-wait" aria-live="polite">
               <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-              Still processing after 45 seconds — the backend retries payments with backoff, so
-              this can happen under failure injection. You can keep this page open or come back
-              later from My trips; the order keeps its ID either way.
+              This is taking a little longer than usual. You can keep this page open or come back
+              later from My trips — your booking is safe and this page always shows its latest
+              status.
             </p>
           )}
 
@@ -91,8 +92,8 @@ export function OrderPage() {
             <div className="mt-4 flex items-start gap-3 rounded-lg bg-go-soft p-4 text-sm text-go">
               <PartyPopper className="mt-0.5 size-5 shrink-0" aria-hidden />
               <p>
-                Your booking is confirmed and the confirmation notification is on its way. Find
-                this trip anytime under{' '}
+                Your booking is confirmed and your confirmation is on its way. Find this trip
+                anytime under{' '}
                 <Link to="/orders" className="font-semibold underline">
                   My trips
                 </Link>
@@ -104,8 +105,8 @@ export function OrderPage() {
           {order.status === 'FAILED' && (
             <div className="mt-4 rounded-lg bg-fail-soft p-4 text-sm text-fail">
               <p>
-                The network gave up after several payment retries. Any held seats were released
-                back to inventory and <strong>you were not charged</strong>.
+                We couldn't complete your booking this time. Any seats we were holding have been
+                freed up again, and <strong>you were not charged</strong>.
               </p>
               <Link
                 to={trip ? `/routes/${trip.routeId}?pax=${trip.seats}` : '/trains'}

@@ -65,8 +65,8 @@ export function CheckoutPanel({ route, initialSeats }: CheckoutPanelProps) {
 
       {soldOut ? (
         <p className="mt-4 rounded-lg bg-fail-soft p-4 text-sm text-fail">
-          This train is sold out right now. Seats return here if another order fails and releases
-          them — check back shortly.
+          This train is sold out right now. Seats occasionally become available again — check back
+          shortly.
         </p>
       ) : (
         <>
@@ -83,8 +83,7 @@ export function CheckoutPanel({ route, initialSeats }: CheckoutPanelProps) {
             </div>
           </div>
           <p className="mt-2 text-xs text-steel">
-            Up to {maxSeats} seat{maxSeats === 1 ? '' : 's'} available on this train. Final checks
-            happen on the server when your order is processed.
+            Up to {maxSeats} seat{maxSeats === 1 ? '' : 's'} available on this train.
           </p>
 
           <Button size="lg" className="mt-5 w-full" disabled={submitting} onClick={() => void book()}>
@@ -94,9 +93,8 @@ export function CheckoutPanel({ route, initialSeats }: CheckoutPanelProps) {
 
           {phase.kind === 'submitting' && phase.retryAttempt > 0 && (
             <p aria-live="polite" className="mt-3 rounded-lg bg-wait-soft p-3 text-sm text-wait">
-              High demand right now — the network asked us to slow down. Retrying automatically
-              (attempt {phase.retryAttempt + 1} of 5) with the same order key, so nothing is booked
-              twice.
+              High demand right now — hang tight, we're retrying for you (attempt{' '}
+              {phase.retryAttempt + 1} of 5). Nothing will be booked twice.
             </p>
           )}
           {phase.kind === 'error' && (
@@ -107,8 +105,8 @@ export function CheckoutPanel({ route, initialSeats }: CheckoutPanelProps) {
 
           <p className="mt-4 flex items-start gap-2 text-xs text-steel">
             <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-go" />
-            Seats are held by the inventory service and payment is authorised in euro by the
-            payments service — you'll watch both happen live on the next screen.
+            Your seats are held and your payment authorised in moments — follow every step of your
+            booking on the next screen.
           </p>
         </>
       )}
@@ -119,10 +117,10 @@ export function CheckoutPanel({ route, initialSeats }: CheckoutPanelProps) {
 function checkoutErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
     if (error.status === 429)
-      return 'The network is shedding load and stayed busy through five attempts. Nothing was booked — try again in a few seconds.'
+      return "Demand is very high right now and we couldn't get your booking through. Nothing was booked — please try again in a few seconds."
     if (error.status === 400)
-      return 'The order was rejected as malformed. Refresh the page and try again.'
-    return `The order could not be placed (HTTP ${error.status}). Try again in a moment.`
+      return 'Something went wrong with your booking. Refresh the page and try again.'
+    return "We couldn't place your booking. Please try again in a moment."
   }
-  return 'We could not reach the network. Check your connection and try again — nothing was booked.'
+  return "We couldn't reach our booking system. Check your connection and try again — nothing was booked."
 }

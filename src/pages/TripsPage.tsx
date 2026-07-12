@@ -54,10 +54,10 @@ export function TripsPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <p className="eyebrow text-crimson">My trips</p>
-      <h1 className="display-type mt-2 text-4xl">Your orders</h1>
+      <h1 className="display-type mt-2 text-4xl">Your bookings</h1>
       <p className="mt-2 max-w-xl text-sm text-steel">
-        Orders placed in this browser are remembered on this device only — there are no accounts.
-        Status is fetched live from the orders service every time you open this page.
+        Bookings made in this browser are saved on this device — no account needed. Their status
+        is refreshed every time you open this page.
       </p>
 
       <LookupForm />
@@ -96,7 +96,7 @@ export function TripsPage() {
                   ) : status === 'unreachable' ? (
                     <Badge tone="neutral">Status unavailable</Badge>
                   ) : status === 'unknown-order' ? (
-                    <Badge tone="neutral">Unknown to backend</Badge>
+                    <Badge tone="neutral">Not found</Badge>
                   ) : (
                     <Badge tone={STATUS_LABEL[status.status].tone}>{STATUS_LABEL[status.status].label}</Badge>
                   )}
@@ -134,7 +134,7 @@ function LookupForm() {
     const id = value.trim().toLowerCase()
     // 07b: user input used in navigation is validated before it goes anywhere.
     if (!isUuid(id)) {
-      setError('Order IDs are UUIDs, e.g. 123e4567-e89b-42d3-a456-426614174000.')
+      setError("That doesn't look like a booking reference — check it and try again.")
       return
     }
     setError('')
@@ -145,18 +145,18 @@ function LookupForm() {
     <Card className="mt-6 p-5">
       <form onSubmit={submit} className="flex flex-wrap items-end gap-3">
         <label className="grid min-w-0 flex-1 gap-1.5">
-          <span className="eyebrow text-steel">Find an order by ID</span>
+          <span className="eyebrow text-steel">Find a booking</span>
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Paste an order UUID"
+            placeholder="Paste your booking reference"
             spellCheck={false}
             className="h-11 w-full rounded-lg border border-ink/20 bg-white px-3 font-mono text-sm"
           />
         </label>
         <Button type="submit" intent="dark">
           <SearchCheck className="size-4" aria-hidden />
-          Track order
+          Track booking
         </Button>
         {error && (
           <p role="alert" className="w-full text-sm text-fail">
